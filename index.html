@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Dual Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Global Dual Chat</h1>
+      <p class="muted">Two synchronized global chatboxes powered by Firebase.</p>
+    </header>
+
+    <section class="status card">
+      <div class="row">
+        <div class="small muted">Status: <span id="connectionStatus">Connecting…</span></div>
+        <div style="margin-left:auto" class="small muted">
+          Last A: <span id="lastA">—</span> · Last B: <span id="lastB">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid chat-area">
+      <div class="card chat-card">
+        <div class="meta"><strong>Chatbox A</strong><div class="small muted">path: <code>/chatboxA</code></div></div>
+        <textarea id="boxA" placeholder="Type in Chatbox A…"></textarea>
+      </div>
+
+      <div class="card chat-card">
+        <div class="meta"><strong>Chatbox B</strong><div class="small muted">path: <code>/chatboxB</code></div></div>
+        <textarea id="boxB" placeholder="Type in Chatbox B…"></textarea>
+      </div>
+    </section>
+
+    <footer class="muted small">
+      Firebase rules must be public read/write for global syncing.
+    </footer>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-database-compat.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
